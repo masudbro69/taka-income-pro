@@ -1,66 +1,464 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Taka Income Pro</title>
-</head>
-<body>
-  <h1>Welcome to Taka Income Pro</h1>
-  <p>Coins: <span id="coin-span">0</span></p>
-  <audio id="coin-sound" src="coin.mp3" preload="auto"></audio>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b36">
+    <meta
+      name="description"
+      content="TakaWorks is a transparent marketplace for client-funded digital work, built for Bangladesh and the world.">
+    <title>TakaWorks — কাজ করুন, আয় করুন</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- SVG icons are local so the dashboard stays usable without an icon CDN. -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 2.5 13.7 8.3 19.5 10 13.7 11.7 12 17.5l-1.7-5.8L4.5 10l5.8-1.7L12 2.5Z" fill="currentColor" />
+        <path d="m18.3 15 .8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7Z" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="14" y="14" width="6.5" height="6.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </symbol>
+      <symbol id="icon-briefcase" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M8 7V5.6C8 4.7 8.7 4 9.6 4h4.8c.9 0 1.6.7 1.6 1.6V7M3 12h18M10 12v1.5h4V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M4.8 6.5h13.9A2.3 2.3 0 0 1 21 8.8v9A2.3 2.3 0 0 1 18.7 20H5.3A2.3 2.3 0 0 1 3 17.7V6.1A2.1 2.1 0 0 1 5.1 4H18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M21 10.5h-5.5a2 2 0 0 0 0 4H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <circle cx="15.6" cy="12.5" r=".7" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M4.8 20c.7-3.5 3.2-5.4 7.2-5.4s6.5 1.9 7.2 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18.3 10.2c0-3.8-2.1-6.2-6.3-6.2s-6.3 2.4-6.3 6.2c0 4.6-1.9 5.8-1.9 7h16.4c0-1.2-1.9-2.4-1.9-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M9.3 20c.6.7 1.4 1 2.7 1s2.1-.3 2.7-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="m6.5 9 5.5 5.5L17.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="m15.2 15.2 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="m8.2 12.1 2.4 2.4 5.3-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3.2c2.2 1.6 4.6 2.5 7.2 2.8v5.6c0 4.2-2.5 7.4-7.2 9.2-4.7-1.8-7.2-5-7.2-9.2V6c2.6-.3 5-1.2 7.2-2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="m8.5 12 2.2 2.2 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h5M14 7h6M4 17h9M18 17h2M9 4v6M13 14v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="12" cy="7" r="2" fill="#f7faf8" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="15.5" cy="17" r="2" fill="#f7faf8" stroke="currentColor" stroke-width="1.8" />
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M7 3.5h6.8l3.7 3.7v12.3A1.5 1.5 0 0 1 16 21H7a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 7 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M13.5 3.8v4h4M9 12h6M9 15.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M3 9h18M7 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M3.8 12h16.4M12 3.5c2.1 2.3 3.2 5.1 3.2 8.5S14.1 18.2 12 20.5C9.9 18.2 8.8 15.4 8.8 12S9.9 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M8 10V7.8a4 4 0 0 1 8 0V10M12 14v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-dots" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1.5" fill="currentColor" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><circle cx="19" cy="12" r="1.5" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 10.8v5M12 7.6h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+    </svg>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <div class="site-glow glow-one"></div>
+    <div class="site-glow glow-two"></div>
 
-  <script>
-    const firebaseConfig = {
-  apiKey: "AIzaSyA8L...bXY",  // real API key
-  authDomain: "taka-income-pro-51e3c.firebaseapp.com",
-  projectId: "taka-income-pro-51e3c",
-  storageBucket: "taka-income-pro-51e3c.appspot.com",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:abcdef123456"
-};
+    <div class="application-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="TakaWorks home" data-route="overview">
+          <span class="brand-mark"><svg><use href="#icon-spark"></use></svg></span>
+          <span class="brand-copy">
+            <strong>TakaWorks</strong>
+            <small data-i18n="brandTagline">কাজের মাধ্যমে আয়</small>
+          </span>
+        </a>
 
-    // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
+        <nav class="top-nav" aria-label="Primary navigation">
+          <button class="nav-link is-active" type="button" data-route="overview" data-i18n="navOverview">ওভারভিউ</button>
+          <button class="nav-link" type="button" data-route="marketplace" data-i18n="navMarketplace">কাজ খুঁজুন</button>
+          <button class="nav-link" type="button" data-route="wallet" data-i18n="navWallet">ওয়ালেট</button>
+        </nav>
 
-    // Shortcuts
-    const auth = firebase.auth();
-    const db = firebase.firestore();
+        <div class="topbar-actions">
+          <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">
+            <span class="language-bn">বাং</span><span class="language-en">EN</span>
+          </button>
+          <button id="notificationButton" class="icon-button notification-button" type="button" aria-label="Notifications">
+            <svg><use href="#icon-bell"></use></svg><span class="notification-dot"></span>
+          </button>
+          <button class="account-chip" type="button" data-route="profile" aria-label="Open profile">
+            <span class="avatar avatar-small" id="headerAvatar">RA</span>
+            <span class="account-chip-copy"><strong id="headerName">Rafi Ahmed</strong><small data-i18n="freelancerLabel">ফ্রিল্যান্সার</small></span>
+            <svg class="chevron"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <button id="mobileMenuButton" class="icon-button mobile-menu-button" type="button" aria-label="Open navigation">
+            <svg><use href="#icon-grid"></use></svg>
+          </button>
+        </div>
+      </header>
 
-    // DOM Elements
-    const coinSpan = document.getElementById("coin-span");
-    const sound = document.getElementById("coin-sound");
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <button type="button" data-route="overview"><svg><use href="#icon-grid"></use></svg><span data-i18n="navOverview">ওভারভিউ</span></button>
+        <button type="button" data-route="marketplace"><svg><use href="#icon-briefcase"></use></svg><span data-i18n="navMarketplace">কাজ খুঁজুন</span></button>
+        <button type="button" data-route="wallet"><svg><use href="#icon-wallet"></use></svg><span data-i18n="navWallet">ওয়ালেট</span></button>
+        <button type="button" data-route="profile"><svg><use href="#icon-user"></use></svg><span data-i18n="navProfile">প্রোফাইল</span></button>
+      </div>
 
-    // Auth State Observer
-    auth.onAuthStateChanged(async user => {
-      if (user) {
-        const userRef = db.collection("users").doc(user.uid);
-        const doc = await userRef.get();
+      <div class="workspace-layout">
+        <aside class="sidebar" aria-label="Workspace navigation">
+          <div class="sidebar-label" data-i18n="workspace">ওয়ার্কস্পেস</div>
+          <nav class="side-nav" aria-label="Workspace navigation links">
+            <button class="side-nav-item is-active" type="button" data-route="overview">
+              <svg><use href="#icon-grid"></use></svg><span data-i18n="navOverview">ওভারভিউ</span>
+            </button>
+            <button class="side-nav-item" type="button" data-route="marketplace">
+              <svg><use href="#icon-briefcase"></use></svg><span data-i18n="navMarketplace">কাজ খুঁজুন</span><span class="nav-badge">12</span>
+            </button>
+            <button class="side-nav-item" type="button" data-route="wallet">
+              <svg><use href="#icon-wallet"></use></svg><span data-i18n="navWallet">ওয়ালেট</span>
+            </button>
+            <button class="side-nav-item" type="button" data-route="profile">
+              <svg><use href="#icon-user"></use></svg><span data-i18n="navProfile">প্রোফাইল</span>
+            </button>
+          </nav>
 
-        // If user doesn't exist, create with 0 coins
-        if (!doc.exists) {
-          await userRef.set({ coins: 0 });
-        }
+          <div class="sidebar-spacer"></div>
 
-        // Realtime listener for coin updates
-        userRef.onSnapshot(doc => {
-          const coins = doc.data().coins;
-          coinSpan.innerText = coins;
-          sound.play(); // Play sound on coin update
-        });
-      } else {
-        // Anonymous Sign In
-        auth.signInAnonymously();
-      }
-    });
-  </script>
+          <div class="creator-card">
+            <div class="creator-card-icon"><svg><use href="#icon-plus"></use></svg></div>
+            <p class="creator-card-kicker" data-i18n="clientModeKicker">ক্লায়েন্ট মোড</p>
+            <h3 data-i18n="clientModeTitle">কাজ পোস্ট করে দ্রুত সঠিক মানুষ খুঁজুন।</h3>
+            <p data-i18n="clientModeText">অনুমোদিত কাজেই কেবল স্বচ্ছ সার্ভিস ফি প্রযোজ্য।</p>
+            <button class="text-button light-text-button" type="button" data-open-modal="post-task">
+              <span data-i18n="postAProject">কাজ পোস্ট করুন</span><svg><use href="#icon-arrow-up-right"></use></svg>
+            </button>
+          </div>
 
-  <!-- Adsterra Social Bar Ad -->
-  <script type="text/javascript" src="//pl23165974.profitablegatecpm.com/92/f0/8e/92f08e02cc73630dd60107d79a5212cd.js"></script>
-</body>
+          <a class="help-link" href="#safety" data-route="profile">
+            <span class="help-link-icon"><svg><use href="#icon-shield"></use></svg></span>
+            <span><strong data-i18n="safeEarning">নিরাপদ আয়</strong><small data-i18n="safeEarningSub">নীতি ও সহায়তা</small></span>
+          </a>
+        </aside>
+
+        <main class="main-content">
+          <div class="preview-notice" role="note">
+            <span class="preview-pulse"></span>
+            <p data-i18n="previewNotice">প্রিভিউ ওয়ার্কস্পেস — এই ডিভাইসেই নমুনা তথ্য সংরক্ষিত থাকে।</p>
+            <button type="button" data-route="profile" class="notice-link"><span data-i18n="viewLaunchPlan">লাইভ করার পরিকল্পনা</span><svg><use href="#icon-arrow-right"></use></svg></button>
+          </div>
+
+          <section class="route-panel is-visible" id="overviewPanel" data-panel="overview" aria-labelledby="overviewTitle">
+            <div class="page-heading heading-with-actions">
+              <div>
+                <p class="eyebrow"><span class="online-indicator"></span><span data-i18n="availability">কাজের জন্য উন্মুক্ত</span></p>
+                <h1 id="overviewTitle"><span data-i18n="greeting">সুপ্রভাত,</span> <span id="greetingName">Rafi</span> <span class="wave">👋</span></h1>
+                <p class="heading-description" data-i18n="overviewDescription">আপনার দক্ষতা দিয়ে বাস্তব, ক্লায়েন্ট-ফান্ডেড কাজে আয় করুন।</p>
+              </div>
+              <div class="heading-action-group">
+                <button class="button button-secondary" type="button" data-open-modal="post-task"><svg><use href="#icon-plus"></use></svg><span data-i18n="postWork">কাজ পোস্ট করুন</span></button>
+                <button class="button button-primary" type="button" data-route="marketplace"><span data-i18n="findWork">কাজ খুঁজুন</span><svg><use href="#icon-arrow-up-right"></use></svg></button>
+              </div>
+            </div>
+
+            <section class="income-overview" aria-label="Earnings overview">
+              <article class="income-card income-card-main">
+                <div class="card-topline">
+                  <div>
+                    <p class="card-label" data-i18n="availableToWithdraw">উত্তোলনের জন্য প্রস্তুত</p>
+                    <div class="money-line"><strong id="availableBalance">$284.50</strong><span id="availableBdt">≈ ৳33,350</span></div>
+                  </div>
+                  <span class="currency-chip">USD <svg><use href="#icon-chevron-down"></use></svg></span>
+                </div>
+                <div class="balance-footer">
+                  <span class="positive-change"><svg><use href="#icon-arrow-up-right"></use></svg><span id="weeklyDelta">12.8%</span> <span data-i18n="thisWeek">এই সপ্তাহে</span></span>
+                  <button class="payout-link" type="button" data-open-modal="payout"><span data-i18n="requestPayout">পেআউট নিন</span><svg><use href="#icon-arrow-right"></use></svg></button>
+                </div>
+                <div class="income-card-orbit orbit-a"></div><div class="income-card-orbit orbit-b"></div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon mint"><svg><use href="#icon-clock"></use></svg></div>
+                <p class="card-label" data-i18n="inReview">রিভিউতে আছে</p>
+                <strong class="stat-value" id="pendingBalance">$74.00</strong>
+                <span class="stat-note"><span class="dot muted-dot"></span><span data-i18n="awaitingApproval">ক্লায়েন্টের অনুমোদনের অপেক্ষায়</span></span>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon lavender"><svg><use href="#icon-check-circle"></use></svg></div>
+                <p class="card-label" data-i18n="completedProjects">সম্পন্ন প্রজেক্ট</p>
+                <strong class="stat-value">18</strong>
+                <span class="stat-note"><span class="dot good-dot"></span><span data-i18n="allTime">সর্বমোট</span></span>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon peach"><svg><use href="#icon-spark"></use></svg></div>
+                <p class="card-label" data-i18n="profileStrength">প্রোফাইল শক্তি</p>
+                <strong class="stat-value">86%</strong>
+                <span class="progress-line"><i class="profile-strength-value"></i></span>
+              </article>
+            </section>
+
+            <div class="content-grid content-grid-primary">
+              <section class="section-card recommended-section">
+                <div class="section-header">
+                  <div>
+                    <p class="section-kicker" data-i18n="matchedForYou">আপনার জন্য বাছাই করা</p>
+                    <h2 data-i18n="recommendedWork">প্রস্তাবিত কাজ</h2>
+                  </div>
+                  <button class="text-button" type="button" data-route="marketplace"><span data-i18n="seeAll">সব দেখুন</span><svg><use href="#icon-arrow-right"></use></svg></button>
+                </div>
+                <div class="recommended-task-list" id="recommendedTasks"></div>
+              </section>
+
+              <section class="section-card activity-section">
+                <div class="section-header">
+                  <div>
+                    <p class="section-kicker" data-i18n="thisMonth">এই মাসে</p>
+                    <h2 data-i18n="earningMomentum">আয়ের গতি</h2>
+                  </div>
+                  <button class="more-button" type="button" aria-label="More earning insights"><svg><use href="#icon-dots"></use></svg></button>
+                </div>
+                <div class="earnings-graphic" role="img" aria-label="Weekly earnings chart">
+                  <div class="chart-value"><strong>$428</strong><span data-i18n="earnedThisMonth">এই মাসে আয়</span></div>
+                  <div class="chart-bars" aria-hidden="true">
+                    <span class="chart-bar-mon"><i></i><b>Mon</b></span>
+                    <span class="chart-bar-tue"><i></i><b>Tue</b></span>
+                    <span class="chart-bar-wed"><i></i><b>Wed</b></span>
+                    <span class="chart-bar-thu"><i></i><b>Thu</b></span>
+                    <span class="is-current chart-bar-fri"><i></i><b>Fri</b></span>
+                    <span class="chart-bar-sat"><i></i><b>Sat</b></span>
+                    <span class="chart-bar-sun"><i></i><b>Sun</b></span>
+                  </div>
+                </div>
+                <div class="activity-insight"><span class="insight-icon"><svg><use href="#icon-spark"></use></svg></span><p data-i18n="momentumInsight">গত মাসের চেয়ে 18% এগিয়ে আছেন। চালিয়ে যান!</p></div>
+              </section>
+            </div>
+
+            <div class="content-grid content-grid-secondary">
+              <section class="section-card active-work-section">
+                <div class="section-header">
+                  <div>
+                    <p class="section-kicker" data-i18n="inProgress">চলমান</p>
+                    <h2 data-i18n="yourActiveWork">আপনার সক্রিয় কাজ</h2>
+                  </div>
+                  <button class="text-button" type="button" data-route="marketplace"><span data-i18n="manage">ম্যানেজ করুন</span><svg><use href="#icon-arrow-right"></use></svg></button>
+                </div>
+                <div class="active-work-list" id="activeWorkList"></div>
+              </section>
+
+              <section class="section-card steps-section">
+                <div class="section-header">
+                  <div>
+                    <p class="section-kicker" data-i18n="trustedFlow">নিরাপদ লেনদেন</p>
+                    <h2 data-i18n="earnWithConfidence">আত্মবিশ্বাসের সাথে আয় করুন</h2>
+                  </div>
+                </div>
+                <ol class="trust-steps">
+                  <li><span class="step-number">1</span><div><strong data-i18n="stepOneTitle">বাস্তব কাজ বেছে নিন</strong><small data-i18n="stepOneText">ক্লায়েন্টের বাজেট ও স্কোপ আগে দেখুন।</small></div></li>
+                  <li><span class="step-number">2</span><div><strong data-i18n="stepTwoTitle">অনুমোদনের জন্য জমা দিন</strong><small data-i18n="stepTwoText">মাইলস্টোনভিত্তিক কাজের প্রমাণ রাখুন।</small></div></li>
+                  <li><span class="step-number">3</span><div><strong data-i18n="stepThreeTitle">অনুমোদনের পর পেআউট</strong><small data-i18n="stepThreeText">ভেরিফায়েড পদ্ধতিতে অর্থ নিন।</small></div></li>
+                </ol>
+                <button class="safe-link" type="button" data-route="profile"><svg><use href="#icon-shield"></use></svg><span data-i18n="readSafety">নিরাপদ আয়ের নিয়ম দেখুন</span><svg><use href="#icon-arrow-right"></use></svg></button>
+              </section>
+            </div>
+          </section>
+
+          <section class="route-panel" id="marketplacePanel" data-panel="marketplace" aria-labelledby="marketplaceTitle">
+            <div class="page-heading heading-with-actions marketplace-heading">
+              <div>
+                <p class="eyebrow"><span class="online-indicator"></span><span data-i18n="clientFunded">ক্লায়েন্ট-ফান্ডেড সুযোগ</span></p>
+                <h1 id="marketplaceTitle" data-i18n="marketplaceTitle">আপনার দক্ষতার সাথে মানানসই কাজ</h1>
+                <p class="heading-description" data-i18n="marketplaceDescription">আবেদন করার আগে বাজেট, সময়সীমা ও প্রত্যাশা পরিষ্কারভাবে দেখুন।</p>
+              </div>
+              <button class="button button-primary" type="button" data-open-modal="post-task"><svg><use href="#icon-plus"></use></svg><span data-i18n="postWork">কাজ পোস্ট করুন</span></button>
+            </div>
+
+            <div class="marketplace-tools">
+              <label class="search-field">
+                <svg><use href="#icon-search"></use></svg>
+                <input id="taskSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="কাজ, দক্ষতা বা ক্যাটাগরি খুঁজুন">
+              </label>
+              <button class="filter-button" type="button" id="filterButton"><svg><use href="#icon-sliders"></use></svg><span data-i18n="filters">ফিল্টার</span><span class="filter-count">2</span></button>
+            </div>
+            <div class="filter-row" id="taskFilters" role="tablist" aria-label="Task categories">
+              <button type="button" class="filter-pill is-selected" data-filter="all" data-i18n="allWork">সব কাজ</button>
+              <button type="button" class="filter-pill" data-filter="research" data-i18n="research">রিসার্চ</button>
+              <button type="button" class="filter-pill" data-filter="design" data-i18n="design">ডিজাইন</button>
+              <button type="button" class="filter-pill" data-filter="writing" data-i18n="writing">লেখালেখি</button>
+              <button type="button" class="filter-pill" data-filter="support" data-i18n="support">সাপোর্ট</button>
+            </div>
+            <div class="marketplace-summary"><span id="taskCount">8</span> <span data-i18n="matchingOpportunities">টি মানানসই সুযোগ পাওয়া গেছে</span><button type="button" class="sort-button" id="sortTasks"><span data-i18n="sortNewest">নতুন আগে</span><svg><use href="#icon-chevron-down"></use></svg></button></div>
+            <div class="marketplace-task-grid" id="marketplaceTasks"></div>
+            <div class="empty-state" id="taskEmptyState" hidden>
+              <span class="empty-icon"><svg><use href="#icon-search"></use></svg></span>
+              <h3 data-i18n="emptyTaskTitle">কোনো কাজ পাওয়া যায়নি</h3>
+              <p data-i18n="emptyTaskText">অন্য শব্দ দিয়ে খুঁজুন বা সব ক্যাটাগরি দেখুন।</p>
+              <button class="button button-secondary" type="button" id="clearTaskFilters" data-i18n="clearFilters">ফিল্টার পরিষ্কার করুন</button>
+            </div>
+          </section>
+
+          <section class="route-panel" id="walletPanel" data-panel="wallet" aria-labelledby="walletTitle">
+            <div class="page-heading heading-with-actions">
+              <div>
+                <p class="eyebrow"><span class="online-indicator"></span><span data-i18n="verifiedLedger">স্বচ্ছ ওয়ালেট</span></p>
+                <h1 id="walletTitle" data-i18n="walletTitle">আয় ও পেআউট</h1>
+                <p class="heading-description" data-i18n="walletDescription">কাজ অনুমোদিত হওয়ার পরেই অর্থ উত্তোলনের জন্য প্রস্তুত হয়।</p>
+              </div>
+              <button class="button button-primary" type="button" data-open-modal="payout"><span data-i18n="requestPayout">পেআউট নিন</span><svg><use href="#icon-arrow-up-right"></use></svg></button>
+            </div>
+
+            <section class="wallet-hero">
+              <div class="wallet-hero-copy">
+                <p data-i18n="availableBalance">উপলব্ধ ব্যালেন্স</p>
+                <h2 id="walletHeroBalance">$284.50</h2>
+                <span id="walletHeroBdt">≈ ৳33,350 BDT</span>
+                <div class="wallet-hero-meta"><span><i class="tiny-check"><svg><use href="#icon-check-circle"></use></svg></i><span data-i18n="kycReady">পরিচয় যাচাই সম্পন্ন</span></span><span><i class="tiny-check"><svg><use href="#icon-shield"></use></svg></i><span data-i18n="payoutProtection">পেআউট সুরক্ষা চালু</span></span></div>
+              </div>
+              <div class="wallet-orbital"><span class="wallet-orbit small"></span><span class="wallet-orbit medium"></span><span class="wallet-orbit large"></span><div class="wallet-center"><svg><use href="#icon-wallet"></use></svg></div></div>
+            </section>
+
+            <div class="wallet-summary-grid">
+              <article class="wallet-summary-card"><span class="wallet-summary-icon mint"><svg><use href="#icon-clock"></use></svg></span><div><p data-i18n="inReview">রিভিউতে আছে</p><strong id="walletPendingBalance">$74.00</strong><small data-i18n="releaseAfterApproval">অনুমোদনের পর রিলিজ হবে</small></div></article>
+              <article class="wallet-summary-card"><span class="wallet-summary-icon peach"><svg><use href="#icon-card"></use></svg></span><div><p data-i18n="nextPayout">পরবর্তী পেআউট</p><strong data-i18n="onRequest">অনুরোধ করলে</strong><small data-i18n="standardReview">১–৩ কার্যদিবসের রিভিউ</small></div></article>
+              <article class="wallet-summary-card"><span class="wallet-summary-icon lavender"><svg><use href="#icon-globe"></use></svg></span><div><p data-i18n="payoutMethod">পেআউট পদ্ধতি</p><strong id="walletMethod">bKash •••• 4821</strong><small data-i18n="changeInProfile">প্রোফাইল থেকে পরিবর্তন করুন</small></div></article>
+            </div>
+
+            <section class="section-card transactions-section">
+              <div class="section-header">
+                <div><p class="section-kicker" data-i18n="walletHistory">ওয়ালেট হিস্ট্রি</p><h2 data-i18n="recentActivity">সাম্প্রতিক লেনদেন</h2></div>
+                <button class="text-button" type="button" id="downloadStatement"><span data-i18n="downloadStatement">স্টেটমেন্ট ডাউনলোড</span><svg><use href="#icon-arrow-up-right"></use></svg></button>
+              </div>
+              <div class="transaction-table-wrap">
+                <table class="transaction-table">
+                  <thead><tr><th data-i18n="transaction">লেনদেন</th><th data-i18n="date">তারিখ</th><th data-i18n="status">অবস্থা</th><th data-i18n="amount">পরিমাণ</th></tr></thead>
+                  <tbody id="transactionRows"></tbody>
+                </table>
+              </div>
+              <p class="ledger-note"><svg><use href="#icon-lock"></use></svg><span data-i18n="ledgerNote">লাইভ সংস্করণে প্রতিটি রেকর্ড সার্ভার-সুরক্ষিত লেজারে সংরক্ষিত হবে।</span></p>
+            </section>
+          </section>
+
+          <section class="route-panel" id="profilePanel" data-panel="profile" aria-labelledby="profileTitle">
+            <div class="page-heading">
+              <p class="eyebrow"><span class="online-indicator"></span><span data-i18n="accountAndSafety">অ্যাকাউন্ট ও সুরক্ষা</span></p>
+              <h1 id="profileTitle" data-i18n="profileTitle">আপনার প্রোফাইল</h1>
+              <p class="heading-description" data-i18n="profileDescription">একটি সম্পূর্ণ, ভেরিফায়েড প্রোফাইল কাজ পাওয়ার সম্ভাবনা বাড়ায়।</p>
+            </div>
+
+            <div class="profile-layout">
+              <section class="section-card profile-card">
+                <div class="profile-cover"></div>
+                <div class="profile-main">
+                  <span class="avatar avatar-profile" id="profileAvatar">RA</span>
+                  <div class="profile-name-row"><h2 id="profileName">Rafi Ahmed</h2><span class="verified-badge"><svg><use href="#icon-check-circle"></use></svg><span data-i18n="verified">ভেরিফায়েড</span></span></div>
+                  <p id="profileRole" data-i18n="profileRole">বাংলা কনটেন্ট ও রিসার্চ স্পেশালিস্ট</p>
+                  <div class="profile-location"><svg><use href="#icon-globe"></use></svg><span id="profileLocation">Dhaka, Bangladesh · Open worldwide</span></div>
+                  <div class="profile-tags"><span>Bangla</span><span>English</span><span>Research</span><span>Content QA</span></div>
+                  <button class="button button-secondary" type="button" data-open-modal="edit-profile"><span data-i18n="editProfile">প্রোফাইল সম্পাদনা</span></button>
+                </div>
+              </section>
+
+              <div class="profile-side-stack">
+                <section class="section-card verification-card">
+                  <div class="section-header"><div><p class="section-kicker" data-i18n="trustAndAccess">বিশ্বাস ও অ্যাক্সেস</p><h2 data-i18n="verificationTitle">ভেরিফিকেশন</h2></div><span class="completion-ring">3/4</span></div>
+                  <ul class="verification-list">
+                    <li><span class="verification-icon done"><svg><use href="#icon-check-circle"></use></svg></span><span><strong data-i18n="emailVerified">ইমেইল ভেরিফায়েড</strong><small id="profileEmail">rafi@example.com</small></span></li>
+                    <li><span class="verification-icon done"><svg><use href="#icon-check-circle"></use></svg></span><span><strong data-i18n="identityVerified">পরিচয় ভেরিফায়েড</strong><small data-i18n="identityVerifiedNote">পেআউটের জন্য প্রস্তুত</small></span></li>
+                    <li><span class="verification-icon done"><svg><use href="#icon-check-circle"></use></svg></span><span><strong data-i18n="paymentMethodAdded">পেআউট পদ্ধতি যোগ করা আছে</strong><small id="profilePayoutMethod">bKash •••• 4821</small></span></li>
+                    <li><span class="verification-icon pending"><svg><use href="#icon-clock"></use></svg></span><span><strong data-i18n="skillsAssessment">স্কিল অ্যাসেসমেন্ট</strong><small data-i18n="skillsAssessmentNote">বিশ্বাসযোগ্যতা বাড়াতে সম্পন্ন করুন</small></span><button class="mini-action" type="button" id="assessmentAction" data-i18n="start">শুরু করুন</button></li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+
+            <section class="section-card safety-card" id="safety">
+              <div class="safety-card-icon"><svg><use href="#icon-shield"></use></svg></div>
+              <div class="safety-card-copy"><p class="section-kicker" data-i18n="safeByDesign">নকশাগতভাবেই নিরাপদ</p><h2 data-i18n="honestIncomeTitle">সততার সাথে আয় করার নীতি</h2><p data-i18n="honestIncomeText">TakaWorks-এ কাজ খোঁজা ফ্রি। আয় আসে ক্লায়েন্ট-ফান্ডেড কাজ শেষ করার মাধ্যমে—কোনো ডিপোজিট, স্পিন বা পে-টু-আনলক নয়।</p></div>
+              <ul class="safety-points"><li><svg><use href="#icon-check-circle"></use></svg><span data-i18n="safetyPointOne">আগে থেকেই ফি ও পেআউট নিয়ম দেখানো হয়</span></li><li><svg><use href="#icon-check-circle"></use></svg><span data-i18n="safetyPointTwo">কাজ অনুমোদনের আগে বিরোধ জানানো যায়</span></li><li><svg><use href="#icon-check-circle"></use></svg><span data-i18n="safetyPointThree">পেআউটের আগে পরিচয় যাচাই প্রয়োজন</span></li></ul>
+            </section>
+
+            <section class="section-card platform-model-card">
+              <div><p class="section-kicker" data-i18n="forPlatformOwner">প্ল্যাটফর্ম পরিচালকের জন্য</p><h2 data-i18n="sustainableRevenue">টেকসই, স্বচ্ছ আয়ের মডেল</h2><p data-i18n="sustainableRevenueText">ফ্রি সদস্যপদ রাখুন; শুধুমাত্র অনুমোদিত ক্লায়েন্ট পেমেন্টে 10% সার্ভিস ফি নিন। এতে কর্মী, ক্লায়েন্ট ও প্ল্যাটফর্ম—সবার স্বার্থ একই দিকে থাকে।</p></div>
+              <a class="button button-secondary" href="admin.html"><span data-i18n="openOperatorPreview">অপারেটর প্রিভিউ</span><svg><use href="#icon-arrow-up-right"></use></svg></a>
+            </section>
+
+            <section class="section-card preview-controls">
+              <div><p class="section-kicker" data-i18n="demoControls">প্রিভিউ কন্ট্রোল</p><h2 data-i18n="tryTheFlow">নিজে ফ্লোটি দেখুন</h2><p data-i18n="tryTheFlowText">এখানকার তথ্য শুধু এই ব্রাউজারে থাকে; বাস্তব অর্থ বা পরিচয় তথ্য ব্যবহার করবেন না।</p></div>
+              <button class="button danger-button" id="resetPreview" type="button"><span data-i18n="resetPreview">প্রিভিউ রিসেট করুন</span></button>
+            </section>
+          </section>
+
+          <footer class="site-footer">
+            <span>© <span id="currentYear"></span> TakaWorks</span><span class="footer-separator">•</span><span data-i18n="footerTrust">ক্লায়েন্ট-ফান্ডেড কাজের জন্য স্বচ্ছ প্ল্যাটফর্ম</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div id="modalLayer" class="modal-layer" hidden aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close dialog"><svg><use href="#icon-close"></use></svg></button>
+        <div id="modalContent"></div>
+      </section>
+    </div>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="is-active" type="button" data-route="overview"><svg><use href="#icon-grid"></use></svg><span data-i18n="navOverview">ওভারভিউ</span></button>
+      <button type="button" data-route="marketplace"><svg><use href="#icon-briefcase"></use></svg><span data-i18n="navMarketplace">কাজ</span></button>
+      <button class="mobile-post-button" type="button" data-open-modal="post-task" aria-label="Post a project"><span><svg><use href="#icon-plus"></use></svg></span></button>
+      <button type="button" data-route="wallet"><svg><use href="#icon-wallet"></use></svg><span data-i18n="navWallet">ওয়ালেট</span></button>
+      <button type="button" data-route="profile"><svg><use href="#icon-user"></use></svg><span data-i18n="navProfile">প্রোফাইল</span></button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
 </html>

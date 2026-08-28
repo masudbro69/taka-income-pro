@@ -1,96 +1,54 @@
 <!DOCTYPE html>
 <html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <title>রেজিস্ট্রেশন করুন</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #4b6cb7, #182848);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-    }
-    .register-box {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 30px;
-      border-radius: 12px;
-      width: 90%;
-      max-width: 350px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #00c9ff;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      color: white;
-    }
-    button:hover {
-      background: #00aacc;
-    }
-  </style>
-</head>
-<body>
-  <div class="register-box">
-    <h2>রেজিস্ট্রেশন করুন</h2>
-    <input type="email" id="email" placeholder="ইমেইল লিখুন" required />
-    <input type="password" id="password" placeholder="পাসওয়ার্ড লিখুন" required />
-    <button onclick="register()">রেজিস্টার</button>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDts5_NDqvHpgZIBX-GzNij28UHoULr8_Y",
-      authDomain: "taka-income-pro.firebaseapp.com",
-      projectId: "taka-income-pro",
-      storageBucket: "taka-income-pro.appspot.com",
-      messagingSenderId: "153366647999",
-      appId: "1:153366647999:web:fb63b29c2a2a9ce93b6b03"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    window.register = async () => {
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value.trim();
-
-      if (!email || !password) {
-        alert("সব ঘর পূরণ করুন");
-        return;
-      }
-
-      try {
-        await createUserWithEmailAndPassword(auth, email, password);
-        alert("অ্যাকাউন্ট তৈরি সফল হয়েছে!");
-        window.location.href = "index.html"; // Redirect after successful signup
-      } catch (error) {
-        alert("রেজিস্ট্রেশন ব্যর্থ: " + error.message);
-      }
-    };
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#155c50">
+    <title>TakaWorks — অ্যাকাউন্ট তৈরি করুন</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-page" data-auth-mode="register">
+    <svg class="auth-sprite" aria-hidden="true">
+      <symbol id="auth-spark" viewBox="0 0 24 24"><path d="M12 2.5 13.7 8.3 19.5 10 13.7 11.7 12 17.5l-1.7-5.8L4.5 10l5.8-1.7L12 2.5Z" fill="currentColor"/><path d="m18.3 15 .8 2.7 2.7.8-2.7.8.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7Z" fill="currentColor"/></symbol>
+      <symbol id="auth-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.1 2.4 2.4 5.3-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="auth-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="auth-shield" viewBox="0 0 24 24"><path d="M12 3.2c2.2 1.6 4.6 2.5 7.2 2.8v5.6c0 4.2-2.5 7.4-7.2 9.2-4.7-1.8-7.2-5-7.2-9.2V6c2.6-.3 5-1.2 7.2-2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+    <div class="auth-scene">
+      <aside class="auth-aside">
+        <a class="auth-brand" href="index.html" aria-label="TakaWorks home"><span class="auth-brand-mark"><svg><use href="#auth-spark"></use></svg></span><span class="auth-brand-copy"><strong>TakaWorks</strong><small data-auth-i18n="brandTagline">কাজের মাধ্যমে আয়</small></span></a>
+        <div class="auth-promise">
+          <p class="eyebrow"><span></span><b data-auth-i18n="trustedMarketplace">Trusted work marketplace</b></p>
+          <h1 data-auth-i18n="promiseTitle">ক্লিক নয়—দক্ষতাকে আয়ে রূপান্তর করুন।</h1>
+          <p data-auth-i18n="promiseText">বাংলাদেশ থেকে বিশ্বের যেকোনো প্রান্তের ক্লায়েন্টের সঙ্গে স্বচ্ছ, ক্লায়েন্ট-ফান্ডেড কাজে যুক্ত হোন।</p>
+        </div>
+        <ul class="auth-principles"><li><svg><use href="#auth-check"></use></svg><span data-auth-i18n="principleOne">ফ্রি প্রোফাইল</span></li><li><svg><use href="#auth-check"></use></svg><span data-auth-i18n="principleTwo">বাস্তব কাজ</span></li><li><svg><use href="#auth-check"></use></svg><span data-auth-i18n="principleThree">স্বচ্ছ ফি</span></li></ul>
+        <span class="auth-aside-footer">© 2026 TakaWorks</span>
+      </aside>
+      <main class="auth-main">
+        <div class="auth-form-shell">
+          <div class="auth-language"><button type="button" id="authLanguageToggle">বাংলা / EN</button></div>
+          <p class="auth-kicker"><i></i><span data-auth-i18n="startKicker">Start for free</span></p>
+          <h2 data-auth-i18n="registerTitle">আপনার কাজের প্রোফাইল তৈরি করুন</h2>
+          <p class="auth-intro" data-auth-i18n="registerIntro">কাজ খোঁজা ও প্রস্তাব পাঠানো ফ্রি। আয় আসে অনুমোদিত, ক্লায়েন্ট-ফান্ডেড কাজ থেকে।</p>
+          <form id="authForm" class="auth-form" novalidate>
+            <div class="auth-field"><label for="name" data-auth-i18n="nameLabel">পূর্ণ নাম</label><input id="name" name="name" type="text" autocomplete="name" data-auth-placeholder="namePlaceholder" placeholder="আপনার নাম" required></div>
+            <div class="auth-field"><label for="email" data-auth-i18n="emailLabel">ইমেইল</label><input id="email" name="email" type="email" autocomplete="email" data-auth-placeholder="emailPlaceholder" placeholder="name@example.com" required></div>
+            <div class="auth-field"><label for="password" data-auth-i18n="passwordLabel">পাসওয়ার্ড</label><input id="password" name="password" type="password" autocomplete="new-password" data-auth-placeholder="passwordCreatePlaceholder" placeholder="কমপক্ষে ৮ অক্ষর" required></div>
+            <div class="auth-field-row"><label class="auth-check"><input id="terms" type="checkbox" required><span data-auth-i18n="termsLabel">নীতিমালা ও নিরাপদ আয়ের নিয়মে সম্মত</span></label></div>
+            <p class="auth-error" id="authError" aria-live="polite"></p>
+            <button class="auth-submit" type="submit"><span data-auth-i18n="registerButton">ফ্রি অ্যাকাউন্ট তৈরি করুন</span><svg><use href="#auth-arrow"></use></svg></button>
+          </form>
+          <div class="auth-divider"><span data-auth-i18n="previewDivider">প্রিভিউ ব্যবহার করছেন?</span></div>
+          <div class="auth-preview-note"><svg><use href="#auth-shield"></use></svg><span data-auth-i18n="previewNote">এটি একটি ব্রাউজার প্রিভিউ। কোনো পাসওয়ার্ড সংরক্ষণ বা বাস্তব অ্যাকাউন্টে সাইন ইন করা হয় না।</span></div>
+          <p class="auth-switch"><span data-auth-i18n="haveAccount">ইতিমধ্যে অ্যাকাউন্ট আছে?</span><a href="login.html" data-auth-i18n="loginLink">সাইন ইন করুন</a></p>
+          <a href="index.html" class="auth-back"><svg><use href="#auth-arrow"></use></svg><span data-auth-i18n="backToPreview">প্রিভিউতে ফিরে যান</span></a>
+        </div>
+      </main>
+    </div>
+    <script src="auth.js"></script>
+  </body>
 </html>

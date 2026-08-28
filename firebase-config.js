@@ -1,15 +1,10 @@
-// firebase.js
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDts5_NDqvHpgZIBX-GzNij28UHoULr8_Y",
-  authDomain: "taka-income-pro.firebaseapp.com",
-  projectId: "taka-income-pro",
-  storageBucket: "taka-income-pro.appspot.com",
-  messagingSenderId: "153366647999",
-  appId: "1:153366647999:web:fb63b29c2a2a9ce93b6b03"
-};
-
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+/**
+ * Financial configuration intentionally does not live in the browser.
+ *
+ * The legacy project used client-side Firestore writes for balances and
+ * withdrawals, which is not safe for a real-income product. Put public web
+ * configuration in your build environment, and keep all wallet mutations,
+ * payout credentials, and provider secrets in server-side functions only.
+ * See docs/LAUNCH_CHECKLIST.md.
+ */
+export const clientFinancialWritesDisabled = true;

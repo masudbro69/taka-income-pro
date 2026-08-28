@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Starting point only. Deploy alongside server-side Functions/Cloud Run APIs;
+// do not grant browsers permission to mutate money, KYC, roles, or payouts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function hasOnlyProfileFields() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'displayName', 'headline', 'bio', 'skills', 'locale', 'photoURL', 'updatedAt'
+      ]);
+    }
+
+    match /users/{userId} {
+      allow get: if isSelf(userId);
+      allow create: if isSelf(userId)
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'locale', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if isSelf(userId) && hasOnlyProfileFields();
+      allow list, delete: if false;
+    }
+
+    // Public project discovery can be exposed with carefully selected fields.
+    // Use a server endpoint if project information itself is sensitive.
+    match /projects/{projectId} {
+      allow get, list: if signedIn();
+      allow create, update, delete: if false;
+    }
+
+    match /proposals/{proposalId} {
+      allow get: if signedIn() && resource.data.workerId == request.auth.uid;
+      allow create, update, delete, list: if false;
+    }
+
+    // Money and compliance records are server-owned. Callable functions or a
+    // protected API must validate each transition and use Admin SDK credentials.
+    match /wallets/{userId} {
+      allow get: if isSelf(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /ledgerEntries/{entryId} {
+      allow get: if signedIn() && resource.data.userId == request.auth.uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /payoutRequests/{requestId} {
+      allow get: if signedIn() && resource.data.userId == request.auth.uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /roles/{userId} {
+      allow read, write: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

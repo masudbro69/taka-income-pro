@@ -1,0 +1,6 @@
+# Local dependency folders and editor/system files
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
